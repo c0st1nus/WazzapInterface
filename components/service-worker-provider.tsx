@@ -1,36 +1,40 @@
 "use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export function ServiceWorkerProvider() {
   useEffect(() => {
-    if ('serviceWorker' in navigator) {
+    if ("serviceWorker" in navigator) {
       navigator.serviceWorker
-        .register('/sw.js')
+        .register("/sw.js")
         .then((registration) => {
-          console.log('SW registered: ', registration);
-          
+          console.log("SW registered: ", registration);
+
           // Проверяем обновления
-          registration.addEventListener('updatefound', () => {
+          registration.addEventListener("updatefound", () => {
             const newWorker = registration.installing;
+
             if (newWorker) {
-              newWorker.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              newWorker.addEventListener("statechange", () => {
+                if (
+                  newWorker.state === "installed" &&
+                  navigator.serviceWorker.controller
+                ) {
                   // Новая версия SW доступна
-                  console.log('New SW version available');
-                  newWorker.postMessage({ type: 'SKIP_WAITING' });
+                  console.log("New SW version available");
+                  newWorker.postMessage({ type: "SKIP_WAITING" });
                 }
               });
             }
           });
         })
         .catch((registrationError) => {
-          console.log('SW registration failed: ', registrationError);
+          console.log("SW registration failed: ", registrationError);
         });
 
       // Слушаем обновления SW
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        console.log('SW controller changed, reloading page');
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        console.log("SW controller changed, reloading page");
         window.location.reload();
       });
     }
@@ -41,18 +45,19 @@ export function ServiceWorkerProvider() {
 
 // Утилиты для работы с кешем
 export const clearWazzapCache = async (): Promise<boolean> => {
-  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+  if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
     return new Promise((resolve) => {
       const messageChannel = new MessageChannel();
+
       messageChannel.port1.onmessage = (event) => {
         resolve(event.data.success);
       };
-      
-      navigator.serviceWorker.controller!.postMessage(
-        { type: 'CLEAR_CACHE' },
-        [messageChannel.port2]
-      );
+
+      navigator.serviceWorker.controller!.postMessage({ type: "CLEAR_CACHE" }, [
+        messageChannel.port2,
+      ]);
     });
   }
+
   return false;
 };

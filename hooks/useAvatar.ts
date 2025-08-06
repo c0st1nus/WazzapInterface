@@ -18,6 +18,7 @@ export const useAvatar = (avatarId: string | null): UseAvatarResult => {
       setAvatarUrl(null);
       setLoading(false);
       setError(false);
+
       return;
     }
 
@@ -33,6 +34,7 @@ export const useAvatar = (avatarId: string | null): UseAvatarResult => {
           setAvatarUrl(null);
           setLoading(false);
         }
+
         return;
       }
 

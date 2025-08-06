@@ -6,7 +6,9 @@ export default function Home() {
       <div className="text-center">
         <div className="text-6xl mb-4">📺</div>
         <p className="text-foreground/60 text-lg mb-2">Каналы в разработке</p>
-        <p className="text-foreground/40 text-sm">Тут будут крутые каналы... вероятнее всего 🙃</p>
+        <p className="text-foreground/40 text-sm">
+          Тут будут крутые каналы... вероятнее всего 🙃
+        </p>
       </div>
     </div>
   );

@@ -132,13 +132,13 @@ export default function WazzapChatPage() {
   const handleClearCache = async () => {
     setLoading(true);
     setError(null);
-    
+
     // Очищаем кеш Service Worker
     await clearWazzapCache();
-    
+
     // Очищаем sessionStorage
     sessionStorage.removeItem("wazzapFrameSrc");
-    
+
     // Перезагружаем страницу для получения свежих данных
     window.location.reload();
   };
